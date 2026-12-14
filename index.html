@@ -9,13 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Crimson+Text:ital@0;1&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/bhuj_duo.jpg">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <nav class="top" aria-label="Sections">
   <a href="#top" class="brand">Disasters</a>
-  <a href="#intro">Introduction</a><a href="#bhuj">Bhuj 2001</a><a href="#bhopal">Bhopal 1984</a><a href="#compare">Compare</a><a href="#maps">Maps</a><a href="#gallery">Gallery</a><a href="#lessons">Conclusion</a><a href="#sources">Sources</a>
+  <a href="#intro">Introduction</a><a href="#bhuj">Bhuj 2001</a><a href="#bhopal">Bhopal 1984</a><a href="#compare">Compare</a><a href="#where">Live map</a><a href="#thennow">Then &amp; now</a><a href="#quiz">Quiz</a><a href="#maps">Maps</a><a href="#gallery">Gallery</a><a href="#lessons">Conclusion</a><a href="#sources">Sources</a>
+  <button id="present" class="present">Present</button>
   <span class="maker">Made by Hetansh Haria</span>
 </nav>
 
@@ -81,13 +83,25 @@
       <div class="quake-ui">
         <div class="seg" role="group" aria-label="Building type">
           <button data-qmode="weak" aria-pressed="true">Buildings of 2001</button>
-          <button data-qmode="safe" aria-pressed="false">Earthquake-resistant buildings</button>
+          <button data-qmode="safe" aria-pressed="false">Earthquake-resistant</button>
         </div>
-        <button id="quake-start" class="go">Start the earthquake</button>
-        <button id="quake-reset" class="ghost">Reset</button>
+        <div class="seg" role="group" aria-label="Magnitude">
+          <button data-mag="5" aria-pressed="false">M 5.0</button>
+          <button data-mag="6.5" aria-pressed="false">M 6.5</button>
+          <button data-mag="7.7" aria-pressed="true">M 7.7 (real)</button>
+        </div>
         <span class="clock" id="quake-clock">8:46:40 a.m.</span>
       </div>
-      <div class="stage" id="quake-stage"><canvas id="quake-canvas" aria-label="3D model of the Bhuj earthquake fault and buildings"></canvas><div id="quake-labels"></div></div>
+      <div class="quake-ui">
+        <button id="quake-start" class="go">Start the earthquake</button>
+        <button id="quake-tour" class="ghost">Guided tour</button>
+        <button id="quake-reset" class="ghost">Reset</button>
+        <button id="quake-labels-btn" class="ghost" aria-pressed="true">Labels</button>
+        <button id="quake-sound" class="ghost" aria-pressed="false">Sound off</button>
+        <button id="quake-full" class="ghost">Full screen</button>
+        <span class="count">Collapsed <b id="quake-count">0</b></span>
+      </div>
+      <div class="stage" id="quake-stage"><canvas id="quake-canvas" aria-label="3D model of the Bhuj earthquake fault and buildings"></canvas><div id="quake-labels"></div><p id="quake-tour-cap" class="tour-cap" hidden></p></div>
       <div class="seis-row"><span>Seismograph</span><canvas id="seismo"></canvas></div>
       <p class="status" id="quake-status"></p>
       <p class="fine">3D model made by Hetansh Haria. It is simplified and the slip is exaggerated so it can be seen.</p>
@@ -167,6 +181,44 @@
   </div>
 </section>
 
+<section id="where" class="band paper alt">
+  <div class="wrap">
+    <h2>Where it happened</h2>
+    <p class="lead">A live map. Switch to satellite view and zoom in to see the real places.</p>
+    <div class="jumps live-jumps"><button data-fly="india">Both on the map of India</button><button data-fly="bhuj">Bhuj epicentre</button><button data-fly="rann">Rann of Kutch</button><button data-fly="bhopal">Union Carbide plant, Bhopal</button></div>
+    <div id="livemap" role="region" aria-label="Interactive map of Bhuj and Bhopal"></div>
+  </div>
+</section>
+
+<section id="thennow" class="band dusk">
+  <div class="wrap">
+    <h2>Then and now</h2>
+    <p class="lead">Drag the handle to compare.</p>
+    <div class="tn-grid">
+      <figure class="tn"><div class="tn-box" style="--p:50%"><img src="img/photos/03_Bhuj_Aina_Mahal_damaged.jpg" alt="Damaged Aina Mahal after 2001"><img class="tn-top" src="img/photos/26_Bhuj_city_view_from_Prag_Mahal.jpg" alt="Bhuj city today"><input type="range" min="0" max="100" value="50" aria-label="Compare Bhuj then and now"><span class="tn-l">After 2001</span><span class="tn-r">Bhuj today</span></div><figcaption>Bhuj: earthquake damage, and the rebuilt city</figcaption></figure>
+      <figure class="tn"><div class="tn-box" style="--p:50%"><img src="img/photos/11_Bhopal_Union_Carbide_factory_1985.jpg" alt="Union Carbide factory in 1985"><img class="tn-top" src="img/photos/32_Bhopal_factory_building_2015.jpg" alt="Factory building in 2015"><input type="range" min="0" max="100" value="50" aria-label="Compare Bhopal then and now"><span class="tn-l">1985</span><span class="tn-r">2015</span></div><figcaption>Bhopal: the factory a year after the leak, and 30 years later, still abandoned</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="band paper">
+  <div class="wrap">
+    <h2>Stay safe</h2>
+    <div class="safe-grid">
+      <div class="safe quake"><h3>In an earthquake</h3><ol><li><b>Drop</b> to your hands and knees.</li><li><b>Cover</b> your head under a strong table.</li><li><b>Hold on</b> until the shaking stops.</li><li>Stay away from windows and heavy objects.</li><li>Outside, move to an open space away from buildings.</li></ol></div>
+      <div class="safe gas"><h3>In a gas leak</h3><ol><li>Move away <b>across or against the wind</b>, not with it.</li><li>Go <b>uphill</b> or upstairs – heavy gases sink.</li><li>Cover your nose and mouth with a <b>wet cloth</b>.</li><li>Close doors and windows if you cannot leave.</li><li>Follow sirens and official instructions.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="band day">
+  <div class="wrap narrow">
+    <h2>Quick quiz</h2>
+    <p class="lead">Five questions. How much do you remember?</p>
+    <div id="quiz-box" class="quiz"></div>
+  </div>
+</section>
+
 <section id="maps" class="band paper alt">
   <div class="wrap">
     <h2>Map work</h2>
@@ -208,11 +260,14 @@
   <p>© 2026 Hetansh Haria</p>
 </footer>
 
+<div class="pres-ctl" hidden><button id="pres-prev" aria-label="Previous section">‹</button><span id="pres-pos"></span><button id="pres-next" aria-label="Next section">›</button><button id="pres-exit">Exit</button></div>
 <div class="madeby" aria-hidden="true">Made by <b>Hetansh Haria</b></div>
 
 <dialog id="lightbox"><button aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 
-<script src="js/bhopal.js?v=6" defer></script>
-<script src="js/main.js?v=6" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="js/bhopal.js?v=7" defer></script>
+<script src="js/extras.js?v=7" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </body>
 </html>
