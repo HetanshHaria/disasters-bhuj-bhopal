@@ -1,6 +1,6 @@
 # Disasters: When Hazards Become Catastrophes
 
-Grade 8 Geography project by **Hetansh Haria** (Class 8 – V, Anand Niketan, Ahmedabad, 2026–27).
+**Made by Hetansh Haria.** Grade 8 Geography project by **Hetansh Haria** (Class 8 – V, Anand Niketan, Ahmedabad, 2026–27).
 
 Two case studies:
 

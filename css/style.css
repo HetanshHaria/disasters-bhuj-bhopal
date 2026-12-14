@@ -189,3 +189,6 @@ footer p{margin:.3em 0}
   .c2{top:66vh}
   .timeline li{grid-template-columns:52px 1fr} .timeline .tag{display:none}
 }
+
+nav.top .maker{margin-left:auto;padding:6px 10px;font-size:.85rem;color:#f0c27a;font-weight:500}
+main > section.band::after{content:"Made by Hetansh Haria";display:block;max-width:1180px;margin:56px auto 0;padding:0 24px;text-align:right;font-family:var(--serif);font-style:italic;font-size:1.05rem;opacity:.6}
