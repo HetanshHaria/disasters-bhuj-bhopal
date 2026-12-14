@@ -250,3 +250,4 @@ function frame(now) {
 }
 reset();
 requestAnimationFrame(frame);
+if (window.__quakeWanted) start();

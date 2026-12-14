@@ -192,3 +192,19 @@ footer p{margin:.3em 0}
 
 nav.top .maker{margin-left:auto;padding:6px 10px;font-size:.85rem;color:#f0c27a;font-weight:500}
 main > section.band::after{content:"Made by Hetansh Haria";display:block;max-width:1180px;margin:56px auto 0;padding:0 24px;text-align:right;font-family:var(--serif);font-style:italic;font-size:1.05rem;opacity:.6}
+
+.madeby{position:fixed;right:14px;bottom:14px;z-index:60;background:rgba(18,22,38,.9);color:#f4f1ea;border:1px solid rgba(240,194,122,.5);border-radius:999px;padding:7px 18px;font-size:.9rem;backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.madeby b{color:#f0c27a;font-weight:600}
+footer{padding-bottom:72px}
+
+.sh{font-family:var(--display);font-weight:400;font-size:2rem;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:48px}
+.kc{border-top:4px solid currentColor;padding:14px 4px 0}
+.day .kc{border-color:var(--ochre)} .night .kc{border-color:var(--lilac)}
+.kc h4{margin:0 0 .4em;font-size:1.05rem} .kc p{margin:0;font-size:.95rem;line-height:1.5}
+.srcs summary{list-style:none;display:flex;align-items:baseline;gap:16px;cursor:pointer}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs summary h2{margin:0} .srcs summary span{border:1px solid currentColor;border-radius:20px;padding:4px 14px;font-size:.9rem}
+.srcs[open] summary span{display:none}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}

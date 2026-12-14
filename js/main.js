@@ -1,3 +1,11 @@
+// Load the 3D earthquake model only when its section comes near the screen
+const stage = document.getElementById('quake-stage');
+let q3dLoaded = false;
+const loadQuake = () => { if (q3dLoaded) return; q3dLoaded = true; import('./bhuj3d.js?v=5').catch(e => { document.getElementById('quake-status').textContent = 'The 3D model could not load. Check the internet connection and reload.'; console.error(e); }); };
+if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { loadQuake(); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(stage);
+else loadQuake();
+document.getElementById('quake-start').addEventListener('click', () => { if (!q3dLoaded) window.__quakeWanted = true; loadQuake(); });
+
 // Risk calculator
 const rs = ['r-h', 'r-v', 'r-c'].map(id => document.getElementById(id));
 const out = document.getElementById('r-out'), bar = document.getElementById('r-bar'), word = document.getElementById('r-word');
